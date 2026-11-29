@@ -6,6 +6,7 @@ import API from "../services/api";
 import VoiceEmailInput from "../components/VoiceEmailInput";
 import { useVoiceAssistant } from "../hooks/useVoice";
 import { useAuth } from "../context/AuthContext";
+import BrandLogo from "../components/BrandLogo";
 
 const BLIND_STEP_NONE = "NONE";
 const BLIND_STEP_EMAIL = "EMAIL";
@@ -95,7 +96,7 @@ export default function BlindLogin() {
     console.log("Attempting voice login for email:", credentials.email);
     if (DEMO_MODE) {
       loginDemoUser("blind", credentials.email);
-      speakText("Welcome back to AccessAI! Login successful.", () => {
+      speakText("Welcome back to LuminaLearn! Login successful.", () => {
         navigate("/blind");
       });
       setLoading(false);
@@ -107,7 +108,7 @@ export default function BlindLogin() {
       try {
         await API.post("/login", { idToken });
       } catch {}
-      speakText("Welcome back to AccessAI! Login successful.", () => {
+      speakText("Welcome back to LuminaLearn! Login successful.", () => {
         navigate("/blind");
       });
     } catch (err) {
@@ -231,9 +232,9 @@ export default function BlindLogin() {
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-gradient-to-br from-primary/10 to-secondary/10 blur-[120px] pointer-events-none" />
 
       {/* Header */}
-      <header className="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
+      <header className="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-surface/85 backdrop-blur-xl border-b border-outline-variant/60 shadow-sm">
         <div className="flex items-center gap-3 cursor-pointer" onClick={() => navigate("/")}>
-          <span className="text-2xl font-bold text-primary font-headline">AccessAI</span>
+          <BrandLogo size="sm" />
         </div>
         <div className="flex items-center gap-3">
           <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-primary-fixed text-primary border border-outline-variant/20 uppercase tracking-widest">

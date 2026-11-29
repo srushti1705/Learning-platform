@@ -9,6 +9,8 @@ accessai-frontend/build/
 accessai-frontend/dist/
 
 # Virtual environments
+.venv/
+backend/.venv/
 venv/
 venv_win/
 backend/venv/

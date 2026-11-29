@@ -6,25 +6,26 @@ import { useVoiceAssistant } from "../hooks/useVoice";
 import { useHeadTracking } from "../hooks/useHeadTracking";
 import HeadTrackingCursor from "../components/HeadTrackingCursor";
 import { useMotorInteractionAdapter } from "../hooks/useMotorInteractionAdapter";
+import BrandLogo from "../components/BrandLogo";
 
 // ── MOCK DATA MATCHING PLATFORM ──
 const MOCK_COURSES = [
   {
     id: "course-1",
-    title: "Introduction to Python",
-    description: "Learn the fundamentals of Python programming, including variables, loops, and functions with motor-adaptive code editors.",
+    title: "Hands-Free Python Automation",
+    description: "Automate workflows, scripts, and data tasks using Python with dwell-friendly code blocks and voice snippets.",
     video: "rfscVS0vtbw",
     category: "programming",
-    instructor: "Dr. Angela Yu, Coding Educator",
-    duration: "2h 15m",
+    instructor: "Dr. Kenji Sato, Automation Lead",
+    duration: "2h 10m",
     level: "Beginner",
     rating: 4.9,
-    badge: "Motor-Friendly",
+    badge: "Dwell-Optimized",
     lessons: [
-      { id: "les-1-1", title: "Python Setup & Variables", content: "Write your first Python print statement. Practice assigning variables and using standard screen keyboards.", duration: "15 mins", video: "rfscVS0vtbw" },
-      { id: "les-1-2", title: "Control Flow & Conditionals", content: "Learn if-else blocks. Indentation is key in Python. AccessAI simplifies indentation with layout guides.", duration: "25 mins", video: "rfscVS0vtbw" },
-      { id: "les-1-3", title: "Loops & Iterations", content: "Understand for and while loops. Loop control is demonstrated using step-by-step dwell tracing.", duration: "30 mins", video: "rfscVS0vtbw" },
-      { id: "les-1-4", title: "Functions & Logic", content: "Define reusable blocks of code using def. Pass parameters and return values easily.", duration: "35 mins", video: "rfscVS0vtbw" }
+      { id: "les-1-1", title: "Python Setup & Variables", content: "Write your first Python print statement and assign variables using dwell-ready controls.", duration: "15 mins", video: "rfscVS0vtbw" },
+      { id: "les-1-2", title: "Control Flow & Conditionals", content: "Learn if-else blocks. LuminaLearn simplifies indentation with visual layout guides.", duration: "25 mins", video: "rfscVS0vtbw" },
+      { id: "les-1-3", title: "Loops & Iterations", content: "Understand for and while loops using step-by-step dwell tracing.", duration: "30 mins", video: "rfscVS0vtbw" },
+      { id: "les-1-4", title: "Functions & Logic", content: "Define reusable blocks of code using def and return clean results.", duration: "35 mins", video: "rfscVS0vtbw" }
     ],
     quiz: {
       question: "Which keyword is used to define a function in Python?",
@@ -34,64 +35,64 @@ const MOCK_COURSES = [
   },
   {
     id: "course-2",
-    title: "Java Programming Basics",
-    description: "Master object-oriented programming in Java. Build robust console applications using adaptive switch selectors.",
+    title: "TypeScript & Modern React Patterns",
+    description: "Build type-safe React components and accessible UI hooks with oversized switch-scanning controls.",
     video: "xk4_1vTe768",
     category: "programming",
-    instructor: "John Baugh, Java Specialist",
-    duration: "3h 10m",
-    level: "Beginner",
+    instructor: "Tessa Lindqvist, Principal Engineer",
+    duration: "3h 05m",
+    level: "Intermediate",
     rating: 4.8,
     badge: "Switch-Ready",
     lessons: [
-      { id: "les-2-1", title: "Hello World & Java Syntax", content: "Write class definitions, main method entry point, and system output structures.", duration: "25 mins", video: "xk4_1vTe768" },
-      { id: "les-2-2", title: "Object-Oriented Concepts", content: "Define classes, instantiate objects, and access properties using public getters and setters.", duration: "35 mins", video: "xk4_1vTe768" },
-      { id: "les-2-3", title: "Inheritance & Polymorphism", content: "Extend parent classes to override methods. Practice typing inheritance keywords with gaze gestures.", duration: "40 mins", video: "xk4_1vTe768" },
-      { id: "les-2-4", title: "Exception Handling", content: "Use try-catch blocks to capture runtime errors and handle program crashes safely.", duration: "30 mins", video: "xk4_1vTe768" }
+      { id: "les-2-1", title: "TypeScript Interfaces & Props", content: "Define strict component contracts and catch bugs before runtime.", duration: "25 mins", video: "xk4_1vTe768" },
+      { id: "les-2-2", title: "Custom Accessibility Hooks", content: "Encapsulate dwell timers, focus traps, and keyboard shortcuts in reusable hooks.", duration: "35 mins", video: "xk4_1vTe768" },
+      { id: "les-2-3", title: "State Machines & Reducers", content: "Manage multi-step workflows predictably with useReducer.", duration: "40 mins", video: "xk4_1vTe768" },
+      { id: "les-2-4", title: "Error Boundaries", content: "Gracefully recover from component errors without losing user state.", duration: "30 mins", video: "xk4_1vTe768" }
     ],
     quiz: {
-      question: "Which keyword is used to establish inheritance between classes in Java?",
-      options: ["implements", "inherits", "extends", "super"],
-      answer: "extends"
+      question: "Which React hook is ideal for managing complex multi-step state transitions?",
+      options: ["useId", "useReducer", "useDebugValue", "useImperativeHandle"],
+      answer: "useReducer"
     }
   },
   {
     id: "course-3",
-    title: "Database Management & SQL",
-    description: "Learn to design relational databases, write SQL queries, and manage database records with structured tables.",
+    title: "Cloud Databases & API Design",
+    description: "Design relational schemas, REST endpoints, and resilient queries with structured dwell tables.",
     video: "HXV3zeQKqGY",
     category: "databases",
-    instructor: "David Vance, DB Architect",
-    duration: "2h 45m",
+    instructor: "Omar Farooq, Cloud Architect",
+    duration: "2h 50m",
     level: "Intermediate",
     rating: 4.7,
-    badge: "Dwell-Optimized",
+    badge: "Head-Track Ready",
     lessons: [
-      { id: "les-3-1", title: "Relational DB Foundations", duration: "20 mins", content: "Understand tables, rows, columns, and keys. Differentiate between primary keys and foreign keys.", video: "HXV3zeQKqGY" },
-      { id: "les-3-2", title: "Writing SELECT Queries", duration: "30 mins", content: "Extract columns, filter records with WHERE clauses, and sort outputs using ORDER BY statements.", video: "HXV3zeQKqGY" },
-      { id: "les-3-3", title: "SQL Joins Demystified", duration: "40 mins", content: "Combine records from multiple tables using INNER JOIN, LEFT JOIN, and RIGHT JOIN conditions.", video: "HXV3zeQKqGY" }
+      { id: "les-3-1", title: "Relational DB Foundations", duration: "20 mins", content: "Understand tables, rows, columns, primary keys, and foreign keys.", video: "HXV3zeQKqGY" },
+      { id: "les-3-2", title: "Writing SELECT Queries", duration: "30 mins", content: "Extract columns, filter records with WHERE, and sort outputs with ORDER BY.", video: "HXV3zeQKqGY" },
+      { id: "les-3-3", title: "SQL Joins Demystified", duration: "40 mins", content: "Combine records from multiple tables using INNER JOIN and LEFT JOIN.", video: "HXV3zeQKqGY" }
     ],
     quiz: {
-      question: "Which clause is used to filter records in a SQL SELECT query?",
+      question: "Which clause filters records in a SQL SELECT query?",
       options: ["GROUP BY", "HAVING", "WHERE", "ORDER BY"],
       answer: "WHERE"
     }
   },
   {
     id: "course-4",
-    title: "Web Development Basics",
-    description: "Build responsive websites using modern HTML, CSS, and interactive JavaScript interfaces.",
+    title: "Rapid Prototyping with Voice & Gaze",
+    description: "Design responsive web apps using semantic HTML, Tailwind CSS, and hands-free voice commands.",
     video: "kUMe1FH4CHE",
     category: "development",
-    instructor: "Sarah Jenkins, Frontend Lead",
-    duration: "3h 40m",
+    instructor: "Tessa Lindqvist, Principal Engineer",
+    duration: "3h 30m",
     level: "Advanced",
-    rating: 4.6,
+    rating: 4.8,
     badge: "Voice-Controlled",
     lessons: [
-      { id: "les-4-1", title: "HTML Page Structure", duration: "45 mins", content: "Create document skeletons, head metadata, and body containers for web pages.", video: "kUMe1FH4CHE" },
-      { id: "les-4-2", title: "Styling with CSS", duration: "50 mins", content: "Apply color schemes, fonts, and box-model padding using cascading style sheets.", video: "kUMe1FH4CHE" },
-      { id: "les-4-3", title: "JavaScript Interactivity", duration: "55 mins", content: "Add event listeners to DOM elements to trigger functions on button clicks.", video: "kUMe1FH4CHE" }
+      { id: "les-4-1", title: "Semantic Page Structure", duration: "45 mins", content: "Create clean document landmarks and accessible containers for web apps.", video: "kUMe1FH4CHE" },
+      { id: "les-4-2", title: "Utility-First Styling", duration: "50 mins", content: "Apply spacing, contrast, and oversized hit targets with Tailwind CSS.", video: "kUMe1FH4CHE" },
+      { id: "les-4-3", title: "Interactive Event Handling", duration: "55 mins", content: "Wire up pointer, dwell, and voice triggers seamlessly.", video: "kUMe1FH4CHE" }
     ],
     quiz: {
       question: "Which HTML5 element represents the main content of a document?",
@@ -357,7 +358,7 @@ export default function MotorDashboard() {
 
   // AI Tutor chat states
   const [chatMessages, setChatMessages] = useState([
-    { sender: "ai", text: "Hello! I am your AccessAI Motor-Adaptive Tutor. Click on prompt cards or type using voice assistant to discuss programming topics and generate quizzes!" }
+    { sender: "ai", text: "Hello! I am your LuminaLearn Motor-Adaptive Tutor. Click on prompt cards or type using voice assistant to discuss programming topics and generate quizzes!" }
   ]);
   const [chatInput, setChatInput] = useState("");
   const [aiTutorTab, setAiTutorTab] = useState("chat"); // chat, homework, quiz-gen
@@ -526,7 +527,7 @@ export default function MotorDashboard() {
     if (!announcedRef.current) {
       announcedRef.current = true;
       setTimeout(() => {
-        speak(`Welcome to your AccessAI learning dashboard, Aman. All inputs support motor-dwell click timers. Switch scanning is available. Say help at any time to list verbal shortcuts.`, true);
+        speak(`Welcome to your LuminaLearn learning dashboard, Marcus. All inputs support motor-dwell click timers. Switch scanning is available. Say help at any time to list verbal shortcuts.`, true);
       }, 800);
     }
   }, [speak]);
@@ -800,10 +801,10 @@ export default function MotorDashboard() {
           {/* Logo & Mode pill */}
           <div 
             onClick={() => navigate("/")}
-            title="Return to AccessAI 3 Modes selection"
+            title="Return to LuminaLearn 3 Modes selection"
             className="flex flex-col gap-2 cursor-pointer group"
           >
-            <span className="text-2xl font-bold bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent group-hover:opacity-90 transition-opacity">AccessAI</span>
+            <BrandLogo size="sm" />
             <span className="self-start text-[10px] font-bold uppercase tracking-wider bg-cyan-500/10 text-cyan-700 border border-cyan-500/25 px-3 py-1 rounded-full flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
               Motor Mode • Click to change
@@ -841,10 +842,10 @@ export default function MotorDashboard() {
         <div className={`p-6 border-t ${borderClass} flex flex-col gap-3`}>
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-cyan-500 to-indigo-500 flex items-center justify-center font-bold text-white text-sm">
-              AH
+              MR
             </div>
             <div>
-              <p className="text-xs font-semibold">Aman Halkude</p>
+              <p className="text-xs font-semibold">Marcus Reid</p>
               <p className="text-[10px] text-slate-500">Adaptive User</p>
             </div>
           </div>
@@ -979,7 +980,7 @@ export default function MotorDashboard() {
             {/* Greeting card banner */}
             <div className="bg-gradient-to-r from-cyan-50 to-indigo-50 border border-slate-200 p-8 rounded-3xl relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 shadow-sm">
               <div className="flex flex-col gap-2 max-w-xl">
-                <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">Welcome, Aman!</h1>
+                <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">Welcome, Marcus!</h1>
                 <p className="text-slate-600 text-sm leading-relaxed">
                   Start your lessons effortlessly. Every element reacts when you rest your gaze or hover. Need help? Say "help" to activate speech controls.
                 </p>
@@ -1436,7 +1437,7 @@ export default function MotorDashboard() {
           <div className="flex flex-col gap-6 animate-fadeIn max-w-4xl mx-auto w-full h-[calc(100vh-140px)]">
             <div className="flex justify-between items-center border-b border-white/5 pb-4">
               <div>
-                <h1 className="text-2xl font-bold tracking-tight">AccessAI Adaptive Tutor</h1>
+                <h1 className="text-2xl font-bold tracking-tight">LuminaLearn Adaptive Tutor</h1>
                 <p className="text-xs text-slate-400 font-medium">Use large triggers or voice dictation to generate custom review questions.</p>
               </div>
 
@@ -1664,11 +1665,11 @@ export default function MotorDashboard() {
           <div className="flex flex-col gap-8 animate-fadeIn max-w-4xl mx-auto w-full">
             <div className="bg-slate-900/40 border border-white/5 p-8 rounded-3xl flex flex-col md:flex-row items-center gap-6">
               <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-cyan-500 to-indigo-500 flex items-center justify-center text-white text-3xl font-extrabold shadow-lg">
-                AH
+                MR
               </div>
               <div className="flex-1 flex flex-col gap-1 text-center md:text-left">
-                <h2 className="text-2xl font-bold">Aman Halkude</h2>
-                <p className="text-sm text-slate-400">Gaze & Switch adaptive user account · Enrolled June 2026</p>
+                <h2 className="text-2xl font-bold">Marcus Reid</h2>
+                <p className="text-sm text-slate-400">Gaze & Switch adaptive user account · Enrolled Nov 2026</p>
                 <div className="flex justify-center md:justify-start gap-4 mt-3">
                   <span className="text-xs bg-cyan-500/10 text-cyan-400 px-3 py-1 rounded-full border border-cyan-500/20">2 Completed</span>
                   <span className="text-xs bg-green-500/10 text-green-400 px-3 py-1 rounded-full border border-green-500/20">7-Day Streak</span>
@@ -1681,8 +1682,8 @@ export default function MotorDashboard() {
               <h2 className="text-xl font-bold tracking-tight">My Completed Certificates</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {[
-                  { id: "cert-1", title: "Introduction to Python", label: "Python Fluency", date: "June 25, 2026", code: "ACC-AI-PY-8271" },
-                  { id: "cert-2", title: "Java Programming Basics", label: "Java Fluency", date: "June 26, 2026", code: "ACC-AI-JAVA-9982" }
+                  { id: "cert-1", title: "Hands-Free Python Automation", label: "Python Fluency", date: "Nov 18, 2026", code: "LUM-PY-4012" },
+                  { id: "cert-2", title: "TypeScript & Modern React Patterns", label: "React & TS Fluency", date: "Nov 24, 2026", code: "LUM-TS-7731" }
                 ].map(cert => (
                   <div key={cert.id} className="bg-slate-900/40 border border-white/5 rounded-2xl p-6 flex flex-col justify-between gap-4">
                     <div>

@@ -5,9 +5,9 @@ beforeEach(() => {
   window.localStorage.clear();
 });
 
-test('renders AccessAI app', () => {
+test('renders LuminaLearn app', () => {
   render(<App />);
-  const titleElement = screen.getByText(/Welcome to AccessAI/i);
+  const titleElement = screen.getByRole('heading', { name: /Welcome to LuminaLearn/i });
   expect(titleElement).toBeInTheDocument();
 });
 

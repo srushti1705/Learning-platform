@@ -9,6 +9,7 @@ import { useVoiceAssistant } from "../hooks/useVoice";
 import { useHeadTracking } from "../hooks/useHeadTracking";
 import HeadTrackingCursor from "../components/HeadTrackingCursor";
 import { useMotorInteractionAdapter } from "../hooks/useMotorInteractionAdapter";
+import BrandLogo from "../components/BrandLogo";
 
 const DWELL_MS = 1400;
 
@@ -504,7 +505,7 @@ export default function MotorSignup() {
     } else {
       setVoiceActive(true);
       if (!firstName) {
-        triggerVoicePrompt("Welcome to AccessAI. I will help you create your account. Let's begin. Step 1 of 8. First Name. What is your first name?", MOTOR_STEP_SIGNUP_FIRST_NAME);
+        triggerVoicePrompt("Welcome to LuminaLearn. I will help you create your account. Let's begin. Step 1 of 8. First Name. What is your first name?", MOTOR_STEP_SIGNUP_FIRST_NAME);
       } else if (!email) {
         setShowVoiceEmail(true);
       } else {
@@ -661,7 +662,7 @@ export default function MotorSignup() {
     console.log("[MotorSignup] Voice signup email:", data.email);
     if (DEMO_MODE) {
       loginDemoUser("motor", data.email);
-      speakText("Congratulations. Your AccessAI account has been created successfully. Redirecting you to your dashboard.", () => {
+      speakText("Congratulations. Your LuminaLearn account has been created successfully. Redirecting you to your dashboard.", () => {
         navigate(`/${data.accessibilityPref || "motor"}`);
       });
       setLoading(false);
@@ -688,7 +689,7 @@ export default function MotorSignup() {
       } catch (err) {
         console.error(err);
       }
-      speakText("Congratulations. Your AccessAI account has been created successfully. Redirecting you to your dashboard.", () => {
+      speakText("Congratulations. Your LuminaLearn account has been created successfully. Redirecting you to your dashboard.", () => {
         navigate(`/${data.accessibilityPref}`);
       });
     } catch (err) {
@@ -1222,9 +1223,9 @@ export default function MotorSignup() {
 
 
       {/* Header */}
-      <header className="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
+      <header className="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-surface/85 backdrop-blur-xl border-b border-outline-variant/60 shadow-sm">
         <div className="flex items-center gap-3 cursor-pointer" onClick={() => navigate("/")}>
-          <span className="text-2xl font-bold text-primary font-headline">AccessAI</span>
+          <BrandLogo size="sm" />
         </div>
         <div className="flex items-center gap-3">
           <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-primary-fixed text-primary border border-outline-variant/20 uppercase tracking-widest animate-pulse">

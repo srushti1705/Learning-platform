@@ -6,6 +6,7 @@ import { createUserWithEmailAndPassword } from "firebase/auth";
 import API from "../services/api";
 import VoiceEmailInput from "../components/VoiceEmailInput";
 import { useAuth } from "../context/AuthContext";
+import BrandLogo from "../components/BrandLogo";
 
 const BLIND_STEP_NONE = "NONE";
 const BLIND_STEP_SIGNUP_FIRST_NAME = "SIGNUP_FIRST_NAME";
@@ -457,7 +458,7 @@ export default function BlindSignup() {
     greetingStartedRef.current = true;
 
     triggerVoicePrompt(
-      "Welcome to AccessAI. I will help you create your account. Let's begin. Step 1 of 8. First Name. What is your first name?",
+      "Welcome to LuminaLearn. I will help you create your account. Let's begin. Step 1 of 8. First Name. What is your first name?",
       BLIND_STEP_SIGNUP_FIRST_NAME
     );
   }, [triggerVoicePrompt]);
@@ -496,7 +497,7 @@ export default function BlindSignup() {
     console.log("Attempting voice registration for email:", data.email);
     if (DEMO_MODE) {
       loginDemoUser("blind", data.email);
-      speakText("Congratulations. Your AccessAI account has been created successfully. Redirecting you to your dashboard.", () => {
+      speakText("Congratulations. Your LuminaLearn account has been created successfully. Redirecting you to your dashboard.", () => {
         navigate(`/${data.accessibilityPref || "blind"}`);
       });
       setLoading(false);
@@ -523,7 +524,7 @@ export default function BlindSignup() {
       } catch (e) {
         console.error("Backend storage failed:", e);
       }
-      speakText("Congratulations. Your AccessAI account has been created successfully. Redirecting you to your dashboard.", () => {
+      speakText("Congratulations. Your LuminaLearn account has been created successfully. Redirecting you to your dashboard.", () => {
         navigate(`/${data.accessibilityPref}`);
       });
     } catch (err) {
@@ -1120,9 +1121,9 @@ export default function BlindSignup() {
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-gradient-to-br from-primary/10 to-secondary/10 blur-[120px] pointer-events-none" />
 
       {/* Header */}
-      <header className="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
+      <header className="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-surface/85 backdrop-blur-xl border-b border-outline-variant/60 shadow-sm">
         <div className="flex items-center gap-3 cursor-pointer" onClick={() => navigate("/")}>
-          <span className="text-2xl font-bold text-primary font-headline">AccessAI</span>
+          <BrandLogo size="sm" />
         </div>
         <div className="flex items-center gap-3">
           <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-primary-fixed text-primary border border-outline-variant/20 uppercase tracking-widest">

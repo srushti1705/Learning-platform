@@ -46,7 +46,7 @@ def internal_error(e):
 
 @app.route("/")
 def home():
-    return jsonify({"message": "AccessAI backend running"})
+    return jsonify({"message": "LuminaLearn backend running"})
 
 
 if __name__ == "__main__":

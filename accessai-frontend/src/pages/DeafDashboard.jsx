@@ -3,96 +3,97 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import API from "../services/api";
 import SignLearning from "../components/SignLearning";
+import BrandLogo from "../components/BrandLogo";
 
 
 // High-quality courses database with guaranteed embeddable YouTube links
 const MOCK_COURSES = [
   {
     id: "course-1",
-    title: "American Sign Language Alphabet",
-    description: "Learn to spell your name and master the basic letters (A-Z) in American Sign Language.",
+    title: "ASL Fingerspelling & Visual Rhythm",
+    description: "Master clear A-Z fingerspelling, handshape stability, and rapid visual word recognition.",
     video: "DBQINq0SsAw",
     category: "language",
-    instructor: "Sarah Jenkins, ASL Specialist",
-    duration: "1h 15m",
+    instructor: "Nora Castellano, ASL Specialist",
+    duration: "1h 30m",
     level: "Beginner",
-    rating: 4.8,
-    badge: "Deaf-Friendly",
+    rating: 4.9,
+    badge: "Visual-First",
     lessons: [
-      { id: "les-1-1", title: "Introduction to Fingerspelling", content: "Fingerspelling is the manual representation of letters. Start by keeping your wrist stable and your elbow near your body.", duration: "12 mins", video: "DBQINq0SsAw" },
-      { id: "les-1-2", title: "Letters A to J Practice", content: "Master A, B, C, D, E, F, G, H, I, and J. Note the shape differences between A, E, and S which are common finger spelling pitfalls.", duration: "20 mins", video: "DBQINq0SsAw" },
-      { id: "les-1-3", title: "Letters K to T Practice", content: "Practice letters K to T. Keep check of how K uses the thumb on the middle finger and P is just a downward-facing K.", duration: "20 mins", video: "DBQINq0SsAw" },
-      { id: "les-1-4", title: "Letters U to Z & Double Letters", content: "Complete the alphabet. Z is traced in the air with your index finger. When spelling double letters, bounce or slide slightly outward.", duration: "23 mins", video: "DBQINq0SsAw" }
+      { id: "les-1-1", title: "Introduction to Fingerspelling", content: "Fingerspelling is the manual representation of letters. Keep your wrist steady and elbow relaxed near your side.", duration: "15 mins", video: "DBQINq0SsAw" },
+      { id: "les-1-2", title: "Letters A to J Practice", content: "Master A through J, focusing on the subtle thumb and finger distinctions between A, E, and S.", duration: "22 mins", video: "DBQINq0SsAw" },
+      { id: "les-1-3", title: "Letters K to T Practice", content: "Practice K through T, noting how P mirrors K in a downward orientation.", duration: "25 mins", video: "DBQINq0SsAw" },
+      { id: "les-1-4", title: "Letters U to Z & Double Letters", content: "Complete the alphabet and learn the slight outward bounce used for double letters.", duration: "28 mins", video: "DBQINq0SsAw" }
     ],
     quiz: {
-      question: "Which letter in ASL is signed by tracing the shape of the letter in the air with your index finger?",
+      question: "Which letter in ASL is signed by tracing its shape in the air with your index finger?",
       options: ["A", "J", "X", "Z"],
       answer: "Z"
     }
   },
   {
     id: "course-2",
-    title: "Basic ASL Sentences & Greetings",
-    description: "Essential greetings, common expressions, and simple conversational starters in sign language.",
+    title: "Everyday ASL Conversations & Expressions",
+    description: "Build natural greetings, expressive non-manual markers, and real-world conversational fluency.",
     video: "nJx-XsxeajQ",
     category: "language",
-    instructor: "Sarah Jenkins, ASL Specialist",
-    duration: "2h 30m",
+    instructor: "Nora Castellano, ASL Specialist",
+    duration: "2h 15m",
     level: "Beginner",
     rating: 4.9,
-    badge: "Interactive Guide",
+    badge: "Captioned HD",
     lessons: [
-      { id: "les-2-1", title: "Meeting People & Basic Greetings", content: "Learn 'Hello', 'Good Morning', 'What's your name?', and 'Nice to meet you'. Remember to smile as facial expressions carry grammatical weight.", duration: "30 mins", video: "nJx-XsxeajQ" },
-      { id: "les-2-2", title: "Expressing Emotions & Feelings", content: "Sign 'Happy', 'Sad', 'Tired', 'Fine', and 'Excited'. Facial expressions are critical—they form the vocal inflection of ASL.", duration: "45 mins", video: "nJx-XsxeajQ" },
-      { id: "les-2-3", title: "Simple Inquiries & Question Shapes", content: "Asking questions in ASL requires specific eyebrow movements. Lower eyebrows for Wh-questions (Who, What, Where) and raise them for Yes/No questions.", duration: "45 mins", video: "nJx-XsxeajQ" },
-      { id: "les-2-4", title: "Practice Dialogue & Handshapes", content: "Interactive review. Tie all vocabulary together in a simple greeting dialogue. Make sure to establish a signing space.", duration: "30 mins", video: "nJx-XsxeajQ" }
+      { id: "les-2-1", title: "Meeting People & Greetings", content: "Learn 'Hello', 'Good Morning', 'What is your name?', and 'Nice to meet you' with natural facial grammar.", duration: "30 mins", video: "nJx-XsxeajQ" },
+      { id: "les-2-2", title: "Expressing Emotions & Moods", content: "Sign 'Happy', 'Excited', 'Calm', and 'Focused' while pairing expressions for inflection.", duration: "35 mins", video: "nJx-XsxeajQ" },
+      { id: "les-2-3", title: "Asking Questions Visually", content: "Lower eyebrows for WH-questions (Who, What, Where) and raise them for Yes/No questions.", duration: "40 mins", video: "nJx-XsxeajQ" },
+      { id: "les-2-4", title: "Dialogue Practice", content: "Combine greetings and questions in a full 2-person visual dialogue.", duration: "30 mins", video: "nJx-XsxeajQ" }
     ],
     quiz: {
-      question: "What eyebrow shape is grammatically correct when signing a WH-question (e.g. Who, What, Where) in ASL?",
-      options: ["Eyebrows raised", "Eyebrows lowered/furrowed", "Eyebrows held neutral", "One eyebrow raised, one lowered"],
+      question: "What eyebrow position is grammatically used for a WH-question in ASL?",
+      options: ["Eyebrows raised", "Eyebrows lowered/furrowed", "Eyebrows neutral", "One eyebrow raised"],
       answer: "Eyebrows lowered/furrowed"
     }
   },
   {
     id: "course-3",
-    title: "Sign Language: Numbers & Colors",
-    description: "Learn the fundamentals of counting, expressions, and identifying colors in ASL.",
+    title: "Visual UI Design & Motion Principles",
+    description: "Learn visual hierarchy, captioned micro-interactions, and high-clarity color systems for inclusive apps.",
     video: "v1desDduz5M",
     category: "vocabulary",
-    instructor: "David Vance, Deaf Educator",
-    duration: "1h 45m",
+    instructor: "Kai Takahashi, Visual Educator",
+    duration: "2h 45m",
     level: "Intermediate",
-    rating: 4.7,
-    badge: "Visual Cues",
+    rating: 4.8,
+    badge: "Sign + Captions",
     lessons: [
-      { id: "les-3-1", title: "Numbers 1-10 in Sign", duration: "25 mins", content: "Learn to sign numbers 1 to 10. Note that for numbers 1 to 5, your palm faces inward towards your body.", video: "v1desDduz5M" },
-      { id: "les-3-2", title: "Numbers 11-20 & Counting Patterns", duration: "30 mins", content: "Flicking and tapping motions for numbers 11 through 20. Palm orientation flips outward for numbers starting from 11.", video: "v1desDduz5M" },
-      { id: "les-3-3", title: "Visual Spectrum: Colors in Sign", duration: "25 mins", content: "Signing 'Red', 'Blue', 'Yellow', 'Green', 'Purple'. Colors often involve shaking the initial letter handshape (e.g. shaking B for Blue).", video: "v1desDduz5M" }
+      { id: "les-3-1", title: "Visual Hierarchy & Contrast", duration: "30 mins", content: "Use typography scale, spacing, and contrast to communicate priority without relying on sound.", video: "v1desDduz5M" },
+      { id: "les-3-2", title: "Haptic & Visual Feedback", duration: "40 mins", content: "Replace audio chimes with clear visual badges, toast alerts, and subtle motion cues.", video: "v1desDduz5M" },
+      { id: "les-3-3", title: "Caption-First Video Players", duration: "45 mins", content: "Design readable subtitle bars with customizable font sizes and background contrast.", video: "v1desDduz5M" }
     ],
     quiz: {
-      question: "Which way should your palm face when signing the numbers 1 through 5 in ASL?",
-      options: ["Facing outward towards the listener", "Facing inward towards yourself", "Facing sideways to the right", "Facing sideways to the left"],
-      answer: "Facing inward towards yourself"
+      question: "Which feedback pattern best replaces audio-only alerts for Deaf learners?",
+      options: ["Lower volume chimes", "Clear visual badges and toast alerts", "Hidden console logs", "Auto-playing background music"],
+      answer: "Clear visual badges and toast alerts"
     }
   },
   {
     id: "course-4",
-    title: "Advanced Conversational Sign Language",
-    description: "Improve your signing speed, sentence syntax, and understand advanced non-manual markers.",
+    title: "Advanced ASL Syntax & Storytelling",
+    description: "Master Time-Topic-Comment sentence order, role shifting, and expressive spatial storytelling.",
     video: "nzrbvMeoBnE",
     category: "syntax",
-    instructor: "David Vance, Deaf Educator",
-    duration: "3h 10m",
+    instructor: "Samira Patel, Deaf Educator",
+    duration: "3h 20m",
     level: "Advanced",
-    rating: 4.6,
+    rating: 4.7,
     badge: "Syntax Intensive",
     lessons: [
-      { id: "les-4-1", title: "Mastering Finger Spelling Speed", duration: "45 mins", content: "Techniques to read and produce rapid fingerspelling. Do not bounce your hand between letters.", video: "nzrbvMeoBnE" },
-      { id: "les-4-2", title: "Complex Sentence Syntax", duration: "55 mins", content: "In ASL, the structure is often Time-Topic-Comment. Practice structuring your sentences in this visual order.", video: "nzrbvMeoBnE" },
-      { id: "les-4-3", title: "Non-Manual Markers & Body Shift", duration: "1h 10m", content: "Using your shoulders and body to indicate multiple speakers (role shifting). Practice shifting slightly left and right.", video: "nzrbvMeoBnE" }
+      { id: "les-4-1", title: "Rapid Fingerspelling Fluency", duration: "45 mins", content: "Read and produce smooth fingerspelling without bouncing your hand between letters.", video: "nzrbvMeoBnE" },
+      { id: "les-4-2", title: "Time-Topic-Comment Order", duration: "55 mins", content: "Structure complex sentences in ASL's visual Time-Topic-Comment sequence.", video: "nzrbvMeoBnE" },
+      { id: "les-4-3", title: "Role Shifting & Spatial Space", duration: "1h 10m", content: "Use subtle shoulder shifts to represent multiple speakers in a narrative.", video: "nzrbvMeoBnE" }
     ],
     quiz: {
-      question: "How is the topic established in an ASL Topic-Comment sentence structure?",
+      question: "How is the topic established in an ASL Topic-Comment sentence?",
       options: ["Signing it last", "Signing it first with lowered eyebrows", "Signing it first with raised eyebrows", "Spelling it letter-by-letter"],
       answer: "Signing it first with raised eyebrows"
     }
@@ -138,7 +139,7 @@ export default function DeafDashboard() {
 
   // AI Tutor Chat states
   const [chatMessages, setChatMessages] = useState([
-    { sender: "ai", text: "Hello! I am your AccessAI Sign Language tutor. Ask me any question about ASL grammar, vocabulary, or ask me to generate a custom quiz!" }
+    { sender: "ai", text: "Hello! I am your LuminaLearn Sign Language tutor. Ask me any question about ASL grammar, vocabulary, or ask me to generate a custom quiz!" }
   ]);
   const [chatInput, setChatInput] = useState("");
   const [isVoiceChatActive, setIsVoiceChatActive] = useState(false);
@@ -256,9 +257,9 @@ export default function DeafDashboard() {
       <aside className={`w-72 border-r flex flex-col justify-between sticky top-0 h-screen z-50 backdrop-blur-xl ${sidebarClass}`}>
         <div className="p-6">
           {/* Logo */}
-          <div className="flex flex-col gap-1 mb-8 cursor-pointer" onClick={() => navigate("/deaf")}>
-            <span className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">AccessAI</span>
-            <span className="self-start text-[10px] font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded-full">Deaf Mode</span>
+          <div className="flex flex-col gap-2 mb-8 cursor-pointer" onClick={() => navigate("/deaf")}>
+            <BrandLogo size="sm" dark={!isLight} />
+            <span className="self-start text-[10px] font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 px-2.5 py-0.5 rounded-full">Deaf Mode</span>
           </div>
 
           {/* Nav Items */}
@@ -300,11 +301,11 @@ export default function DeafDashboard() {
         <div className="p-6 border-t border-slate-200/50 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-secondary flex items-center justify-center font-bold text-white text-sm">
-              VG
+              ER
             </div>
             <div>
-              <p className="text-xs font-semibold">Vrusha Goyal</p>
-              <p className="text-[10px] text-slate-500">Deaf Analyst</p>
+              <p className="text-xs font-semibold">Elena Rostova</p>
+              <p className="text-[10px] text-slate-500">Visual Learner</p>
             </div>
           </div>
           <button onClick={logout} className="p-2 rounded-lg hover:bg-red-500/10 text-slate-450 hover:text-red-500 transition-colors" title="Sign out">
@@ -322,9 +323,9 @@ export default function DeafDashboard() {
             {/* Header welcome banner */}
             <div className="bg-gradient-to-r from-primary/10 to-secondary/5 border border-slate-200/50 p-8 rounded-3xl backdrop-blur relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
               <div className="flex flex-col gap-2 max-w-xl">
-                <h1 className={`text-3xl font-extrabold tracking-tight ${textTitleClass}`}>Hello, Vrusha!</h1>
+                <h1 className={`text-3xl font-extrabold tracking-tight ${textTitleClass}`}>Hello, Elena!</h1>
                 <p className="text-slate-650 text-sm leading-relaxed">
-                  Welcome to AccessAI e-learning! Expand your signing vocabulary and ASL syntax. Everything is adapted visually for you, no audio required.
+                  Welcome to LuminaLearn e-learning! Expand your signing vocabulary and ASL syntax. Everything is adapted visually for you, no audio required.
                 </p>
               </div>
               <div className="flex gap-4">
@@ -857,7 +858,7 @@ export default function DeafDashboard() {
             {/* Header tab selectors */}
             <div className="flex justify-between items-center border-b border-slate-200/50 pb-4">
               <div>
-                <h1 className={`text-2xl font-bold tracking-tight ${textTitleClass} mb-1`}>AccessAI Tutor</h1>
+                <h1 className={`text-2xl font-bold tracking-tight ${textTitleClass} mb-1`}>LuminaLearn Tutor</h1>
                 <p className="text-xs text-slate-500">Ask ASL dictionary terms, test quizzes, or review code syntax.</p>
               </div>
               <div className={`flex p-1.5 rounded-xl border gap-2 bg-slate-100 border-slate-200`}>
@@ -951,7 +952,7 @@ export default function DeafDashboard() {
                     Submit Homework or Sign Video
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Upload your recorded signing file or paste homework questions here. AccessAI will perform visual tracking and verify sign shape accuracy.
+                    Upload your recorded signing file or paste homework questions here. LuminaLearn will perform visual tracking and verify sign shape accuracy.
                   </p>
 
                   <div className="border-2 border-dashed border-slate-350 hover:border-primary rounded-xl p-12 text-center transition-all cursor-pointer bg-slate-50 flex flex-col items-center gap-2">
@@ -1110,11 +1111,11 @@ export default function DeafDashboard() {
             {/* User Bio Card */}
             <div className={`${cardClass} p-8 rounded-3xl flex flex-col md:flex-row items-center gap-6`}>
               <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white text-3xl font-extrabold shadow-lg">
-                VG
+                ER
               </div>
               <div className="flex-1 flex flex-col gap-1 text-center md:text-left">
-                <h2 className={`text-2xl font-bold ${textTitleClass}`}>Vrusha Goyal</h2>
-                <p className="text-sm text-slate-500">Deaf accessibility portal account · Joined June 2026</p>
+                <h2 className={`text-2xl font-bold ${textTitleClass}`}>Elena Rostova</h2>
+                <p className="text-sm text-slate-500">Deaf accessibility portal account · Joined Nov 2026</p>
                 <div className="flex justify-center md:justify-start gap-4 mt-3">
                   <span className="text-xs bg-primary/10 text-primary px-3 py-1 rounded-full border border-primary/20 font-bold">2 Completed</span>
                   <span className="text-xs bg-green-500/10 text-green-600 px-3 py-1 rounded-full border border-green-500/20 font-bold">7-Day Streak</span>
@@ -1127,8 +1128,8 @@ export default function DeafDashboard() {
               <h2 className={`text-xl font-bold tracking-tight ${textTitleClass}`}>My Certificates</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {[
-                  { id: "cert-1", title: "American Sign Language Alphabet", date: "June 25, 2026", code: "ACC-AI-ASL-8271" },
-                  { id: "cert-2", title: "Basic ASL Sentences & Greetings", date: "June 26, 2026", code: "ACC-AI-ASL-9982" }
+                  { id: "cert-1", title: "ASL Fingerspelling & Visual Rhythm", date: "Nov 18, 2026", code: "LUM-ASL-4012" },
+                  { id: "cert-2", title: "Everyday ASL Conversations & Expressions", date: "Nov 24, 2026", code: "LUM-ASL-7731" }
                 ].map(cert => (
                   <div key={cert.id} className={`${cardClass} p-6 rounded-2xl flex flex-col justify-between gap-4`}>
                     <div>

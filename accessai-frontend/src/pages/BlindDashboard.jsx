@@ -3,97 +3,97 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import API from "../services/api";
 import { useVoiceAssistant } from "../hooks/useVoice";
+import BrandLogo from "../components/BrandLogo";
 
 // ── MOCK DATA MATCHING PLATFORM ──
 const MOCK_COURSES = [
   {
     id: "course-1",
-    title: "Introduction to Python",
-    description: "Learn the fundamentals of Python programming, including variables, loops, and functions with motor-adaptive code editors.",
+    title: "Python Foundations by Voice",
+    description: "Master variables, loops, and functions with screen-reader friendly code blocks and narrated walkthroughs.",
     video: "rfscVS0vtbw",
     category: "programming",
-    instructor: "Dr. Angela Yu, Coding Educator",
-    duration: "2h 15m",
+    instructor: "Prof. Clara Bennett, CS Educator",
+    duration: "2h 30m",
     level: "Beginner",
     rating: 4.9,
-    badge: "Motor-Friendly",
+    badge: "Audio-Guided",
     lessons: [
-      { id: "les-1-1", title: "Python Setup & Variables", content: "Write your first Python print statement. Practice assigning variables and using standard screen keyboards.", duration: "15 mins", video: "rfscVS0vtbw" },
-      { id: "les-1-2", title: "Control Flow & Conditionals", content: "Learn if-else blocks. Indentation is key in Python. AccessAI simplifies indentation with layout guides.", duration: "25 mins", video: "rfscVS0vtbw" },
-      { id: "les-1-3", title: "Loops & Iterations", content: "Understand for and while loops. Loop control is demonstrated using step-by-step dwell tracing.", duration: "30 mins", video: "rfscVS0vtbw" },
-      { id: "les-1-4", title: "Functions & Logic", content: "Define reusable blocks of code using def. Pass parameters and return values easily.", duration: "35 mins", video: "rfscVS0vtbw" }
+      { id: "les-1-1", title: "Voice Setup & Variables", content: "Write your first Python print statement and assign variables using keyboard-first navigation.", duration: "18 mins", video: "rfscVS0vtbw" },
+      { id: "les-1-2", title: "Control Flow & Branching", content: "Structure if-else blocks cleanly. LuminaLearn announces indentation levels automatically.", duration: "28 mins", video: "rfscVS0vtbw" },
+      { id: "les-1-3", title: "Loops & Data Lists", content: "Iterate over lists and ranges with step-by-step audio tracebacks.", duration: "34 mins", video: "rfscVS0vtbw" },
+      { id: "les-1-4", title: "Reusable Functions", content: "Define clean functions using def, pass parameters, and return structured results.", duration: "40 mins", video: "rfscVS0vtbw" }
     ],
     quiz: {
-      question: "Which keyword is used to define a function in Python?",
+      question: "Which keyword defines a function in Python?",
       options: ["function", "def", "func", "define"],
       answer: "def"
     }
   },
   {
     id: "course-2",
-    title: "Java Programming Basics",
-    description: "Master object-oriented programming in Java. Build robust console applications using adaptive switch selectors.",
-    video: "xk4_1vTe768",
-    category: "programming",
-    instructor: "John Baugh, Java Specialist",
-    duration: "3h 10m",
-    level: "Beginner",
-    rating: 4.8,
-    badge: "Switch-Ready",
+    title: "Accessible Web Architecture & ARIA",
+    description: "Build semantic HTML and ARIA-compliant interfaces engineered for screen readers and keyboard navigation.",
+    video: "kUMe1FH4CHE",
+    category: "development",
+    instructor: "Jordan Reyes, Accessibility Architect",
+    duration: "3h 00m",
+    level: "Intermediate",
+    rating: 4.9,
+    badge: "Screen-Reader Ready",
     lessons: [
-      { id: "les-2-1", title: "Hello World & Java Syntax", content: "Write class definitions, main method entry point, and system output structures.", duration: "25 mins", video: "xk4_1vTe768" },
-      { id: "les-2-2", title: "Object-Oriented Concepts", content: "Define classes, instantiate objects, and access properties using public getters and setters.", duration: "35 mins", video: "xk4_1vTe768" },
-      { id: "les-2-3", title: "Inheritance & Polymorphism", content: "Extend parent classes to override methods. Practice typing inheritance keywords with gaze gestures.", duration: "40 mins", video: "xk4_1vTe768" },
-      { id: "les-2-4", title: "Exception Handling", content: "Use try-catch blocks to capture runtime errors and handle program crashes safely.", duration: "30 mins", video: "xk4_1vTe768" }
+      { id: "les-2-1", title: "Semantic Landmarks", content: "Use header, nav, main, and footer landmarks so screen readers jump cleanly between regions.", duration: "25 mins", video: "kUMe1FH4CHE" },
+      { id: "les-2-2", title: "ARIA Live Regions", content: "Announce dynamic status updates politely without interrupting the learner's focus.", duration: "35 mins", video: "kUMe1FH4CHE" },
+      { id: "les-2-3", title: "Keyboard Focus Management", content: "Design logical tab orders, skip links, and accessible modal focus traps.", duration: "40 mins", video: "kUMe1FH4CHE" }
     ],
     quiz: {
-      question: "Which keyword is used to establish inheritance between classes in Java?",
-      options: ["implements", "inherits", "extends", "super"],
-      answer: "extends"
+      question: "Which HTML5 landmark identifies the primary content of a page?",
+      options: ["<content>", "<section>", "<main>", "<div>"],
+      answer: "<main>"
     }
   },
   {
     id: "course-3",
-    title: "Database Management & SQL",
-    description: "Learn to design relational databases, write SQL queries, and manage database records with structured tables.",
+    title: "SQL & Data Modeling Essentials",
+    description: "Design normalized relational schemas and write fast SQL queries with structured audio table summaries.",
     video: "HXV3zeQKqGY",
     category: "databases",
-    instructor: "David Vance, DB Architect",
-    duration: "2h 45m",
+    instructor: "Dr. Priya Nair, Data Architect",
+    duration: "2h 20m",
     level: "Intermediate",
-    rating: 4.7,
-    badge: "Dwell-Optimized",
+    rating: 4.8,
+    badge: "Keyboard-First",
     lessons: [
-      { id: "les-3-1", title: "Relational DB Foundations", duration: "20 mins", content: "Understand tables, rows, columns, and keys. Differentiate between primary keys and foreign keys.", video: "HXV3zeQKqGY" },
-      { id: "les-3-2", title: "Writing SELECT Queries", duration: "30 mins", content: "Extract columns, filter records with WHERE clauses, and sort outputs using ORDER BY statements.", video: "HXV3zeQKqGY" },
-      { id: "les-3-3", title: "SQL Joins Demystified", duration: "40 mins", content: "Combine records from multiple tables using INNER JOIN, LEFT JOIN, and RIGHT JOIN conditions.", video: "HXV3zeQKqGY" }
+      { id: "les-3-1", title: "Tables & Keys", duration: "22 mins", content: "Differentiate primary keys, foreign keys, and relational constraints.", video: "HXV3zeQKqGY" },
+      { id: "les-3-2", title: "Filtering with SELECT", duration: "32 mins", content: "Filter rows with WHERE clauses and sort outputs cleanly with ORDER BY.", video: "HXV3zeQKqGY" },
+      { id: "les-3-3", title: "Relational Joins", duration: "38 mins", content: "Combine datasets using INNER JOIN and LEFT JOIN patterns.", video: "HXV3zeQKqGY" }
     ],
     quiz: {
-      question: "Which clause is used to filter records in a SQL SELECT query?",
+      question: "Which SQL clause filters rows before grouping?",
       options: ["GROUP BY", "HAVING", "WHERE", "ORDER BY"],
       answer: "WHERE"
     }
   },
   {
     id: "course-4",
-    title: "Web Development Basics",
-    description: "Build responsive websites using modern HTML, CSS, and interactive JavaScript interfaces.",
-    video: "kUMe1FH4CHE",
-    category: "development",
-    instructor: "Sarah Jenkins, Frontend Lead",
-    duration: "3h 40m",
+    title: "Applied AI & Prompt Engineering",
+    description: "Learn how large language models reason, structure prompts, and power voice-first learning assistants.",
+    video: "xk4_1vTe768",
+    category: "programming",
+    instructor: "Liam O'Connor, AI Researcher",
+    duration: "3h 15m",
     level: "Advanced",
-    rating: 4.6,
-    badge: "Voice-Controlled",
+    rating: 4.7,
+    badge: "Voice-Interactive",
     lessons: [
-      { id: "les-4-1", title: "HTML Page Structure", duration: "45 mins", content: "Create document skeletons, head metadata, and body containers for web pages.", video: "kUMe1FH4CHE" },
-      { id: "les-4-2", title: "Styling with CSS", duration: "50 mins", content: "Apply color schemes, fonts, and box-model padding using cascading style sheets.", video: "kUMe1FH4CHE" },
-      { id: "les-4-3", title: "JavaScript Interactivity", duration: "55 mins", content: "Add event listeners to DOM elements to trigger functions on button clicks.", video: "kUMe1FH4CHE" }
+      { id: "les-4-1", title: "Structured Prompting", duration: "40 mins", content: "Write clear system instructions, constraints, and few-shot examples.", video: "xk4_1vTe768" },
+      { id: "les-4-2", title: "Retrieval & Grounding", duration: "50 mins", content: "Connect models to verified course notes and reduce hallucinations.", video: "xk4_1vTe768" },
+      { id: "les-4-3", title: "Evaluating Outputs", duration: "45 mins", content: "Test accuracy, latency, and accessibility of AI-generated explanations.", video: "xk4_1vTe768" }
     ],
     quiz: {
-      question: "Which HTML5 element represents the main content of a document?",
-      options: ["<content>", "<section>", "<main>", "<body>"],
-      answer: "<main>"
+      question: "What technique provides example input-output pairs inside a prompt?",
+      options: ["Zero-shot prompting", "Few-shot prompting", "Token pruning", "Gradient clipping"],
+      answer: "Few-shot prompting"
     }
   }
 ];
@@ -191,7 +191,7 @@ export default function BlindDashboard() {
 
   // AI Tutor chat states
   const [chatMessages, setChatMessages] = useState([
-    { sender: "ai", text: "Hello! I am your AccessAI Audio Tutor. Ask me any question. Every answer will be spoken out loud." }
+    { sender: "ai", text: "Hello! I am your LuminaLearn Audio Tutor. Ask me any question. Every answer will be spoken out loud." }
   ]);
   const [chatInput, setChatInput] = useState("");
   const [aiTutorTab, setAiTutorTab] = useState("chat"); // chat, homework, quiz-gen
@@ -282,7 +282,7 @@ export default function BlindDashboard() {
     if (!announcedRef.current) {
       announcedRef.current = true;
       setTimeout(() => {
-        speak(`Welcome to your AccessAI audio platform, Aman. Navigation tabs are high contrast and voice-guided. Focus on any option to hear its details. Say help to list all voice commands.`, true);
+        speak(`Welcome to your LuminaLearn audio platform, Maya. Navigation tabs are high contrast and voice-guided. Focus on any option to hear its details. Say help to list all voice commands.`, true);
       }, 700);
     }
   }, [speak]);
@@ -415,10 +415,14 @@ export default function BlindDashboard() {
             onClick={() => navigateTo("home", "Navigated to Home Dashboard.")}
             className="flex flex-col gap-1 cursor-pointer"
             tabIndex={0}
-            aria-label="AccessAI Blind Mode logo. Link to Home."
-            onFocus={() => speak("AccessAI home logo link.")}
+            aria-label="LuminaLearn Blind Mode logo. Link to Home."
+            onFocus={() => speak("LuminaLearn home logo link.")}
           >
-            <span className={`text-2xl font-black ${isLight ? "text-slate-900" : isDark ? "text-white" : "text-[#fbbf24]"} tracking-tight`}>AccessAI</span>
+            {isHighContrast ? (
+              <span className="text-2xl font-black text-[#fbbf24] tracking-tight font-headline">LuminaLearn</span>
+            ) : (
+              <BrandLogo size="sm" dark={isDark} />
+            )}
             <span className={`self-start text-[10px] font-black uppercase tracking-widest bg-[#fbbf24]/20 px-2.5 py-0.5 rounded-full ${
               isLight || isHighContrast ? "text-yellow-700 border border-yellow-500/50" : "text-yellow-400 border border-yellow-400/30"
             }`}>
@@ -467,10 +471,10 @@ export default function BlindDashboard() {
         <div className={`p-6 border-t ${borderClass} flex flex-col gap-3`}>
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-[#fbbf24] text-black flex items-center justify-center font-black text-sm">
-              AH
+              ML
             </div>
             <div>
-              <p className={`text-xs font-bold ${isLight ? "text-slate-800" : isDark ? "text-slate-200" : "text-[#fbbf24]"}`}>Aman Halkude</p>
+              <p className={`text-xs font-bold ${isLight ? "text-slate-800" : isDark ? "text-slate-200" : "text-[#fbbf24]"}`}>Maya Lin</p>
               <p className="text-[10px] text-slate-500">Audio Navigator</p>
             </div>
           </div>
@@ -575,7 +579,7 @@ export default function BlindDashboard() {
                   : "bg-black border-[#fbbf24]"
             }`}>
               <div className="flex flex-col gap-2 max-w-xl">
-                <h1 className={`text-3xl font-black ${textTitleClass}`} tabIndex={0} onFocus={() => speak("Welcome back, Aman. Get ready to expand your auditory and sign library.")}>Hello, Aman!</h1>
+                <h1 className={`text-3xl font-black ${textTitleClass}`} tabIndex={0} onFocus={() => speak("Welcome back, Maya. Get ready to expand your auditory learning library.")}>Hello, Maya!</h1>
                 <p className={`text-sm leading-relaxed ${isLight ? "text-slate-600" : isDark ? "text-slate-300" : "text-[#fbbf24]/90"}`}>
                   Every element announces details on focus. Use your keyboard TAB/SHIFT-TAB keys to jump inputs, or dictate navigation using speech.
                 </p>
@@ -954,7 +958,7 @@ export default function BlindDashboard() {
         {activeTab === "ai-tutor" && (
           <div className="flex flex-col gap-6 animate-fadeIn max-w-3xl mx-auto w-full h-[calc(100vh-140px)]">
             <div className={`border-b pb-4 ${isLight ? "border-slate-200" : isDark ? "border-white/10" : "border-[#fbbf24]"}`}>
-              <h1 className={`text-2xl font-black ${textTitleClass}`}>AccessAI Audio Tutor</h1>
+              <h1 className={`text-2xl font-black ${textTitleClass}`}>LuminaLearn Audio Tutor</h1>
               <p className="text-xs text-slate-505">Dicatate your question and AI responses will be narrated out loud.</p>
             </div>
 
@@ -1147,17 +1151,17 @@ export default function BlindDashboard() {
             <div 
               className={`p-8 rounded-3xl border-2 ${cardClass}`}
               tabIndex={0}
-              onFocus={() => speak("User profile Aman Halkude. Joined June 2026. Credentials: 2 completed certificates.")}
+              onFocus={() => speak("User profile Maya Lin. Joined November 2026. Credentials: 2 completed certificates.")}
             >
-              <h2 className={`text-2xl font-black ${textTitleClass}`}>Aman Halkude</h2>
+              <h2 className={`text-2xl font-black ${textTitleClass}`}>Maya Lin</h2>
               <p className={`text-xs mt-1 ${isLight ? "text-slate-600" : isDark ? "text-slate-400" : "text-[#fbbf24]/85"}`}>Audio-assistance student profile.</p>
             </div>
 
             <div className="flex flex-col gap-4">
               <h2 className={`text-lg font-bold ${textTitleClass}`}>My Certificates</h2>
               {[
-                { id: "cert-1", title: "Introduction to Python Programming", date: "June 25, 2026", code: "ACC-AI-PY-8271" },
-                { id: "cert-2", title: "Java Programming Basics", date: "June 26, 2026", code: "ACC-AI-JAV-9982" }
+                { id: "cert-1", title: "Python Foundations by Voice", date: "Nov 18, 2026", code: "LUM-PY-4012" },
+                { id: "cert-2", title: "Accessible Web Architecture & ARIA", date: "Nov 24, 2026", code: "LUM-ARIA-7731" }
               ].map(cert => (
                 <div 
                   key={cert.id} 

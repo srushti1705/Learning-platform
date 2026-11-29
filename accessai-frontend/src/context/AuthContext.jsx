@@ -4,23 +4,23 @@ import { auth } from "../services/firebase";
 import API from "../services/api";
 
 const AuthContext = createContext();
-const DEMO_AUTH_STORAGE_KEY = "accessai_demo_auth";
+const DEMO_AUTH_STORAGE_KEY = "luminalearn_demo_auth";
 
 export const DEMO_MODE = true; // Set to true to bypass Firebase auth for development/demo
 
 const makeDemoUser = (type, email = "") => {
   let mockEmail = email;
-  let mockName = "Demo User";
+  let mockName = "Lumina Guest";
 
   if (type === "deaf") {
-    mockEmail = email || "goyalvrusha@gmail.com";
-    mockName = "Vrusha Goyal";
+    mockEmail = email || "elena.rostova@luminalearn.demo";
+    mockName = "Elena Rostova";
   } else if (type === "motor") {
-    mockEmail = email || "amanhalkude7750@gmail.com";
-    mockName = "Aman Halkude";
+    mockEmail = email || "marcus.reid@luminalearn.demo";
+    mockName = "Marcus Reid";
   } else if (type === "blind") {
-    mockEmail = email || "amanhalkude7750+blind@gmail.com";
-    mockName = "Aman Halkude";
+    mockEmail = email || "maya.lin@luminalearn.demo";
+    mockName = "Maya Lin";
   }
 
   return {
@@ -77,8 +77,8 @@ export function AuthProvider({ children }) {
       } else {
         setUser({
           uid: "demo-uid-default",
-          email: "demo@example.com",
-          displayName: "Demo User",
+          email: "guest@luminalearn.demo",
+          displayName: "Lumina Guest",
           emailVerified: true,
           getIdToken: async () => "demo-token-abcde"
         });
